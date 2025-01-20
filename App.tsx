@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { IntlProvider } from 'src/app/i18n/IntlProvider';
+import { SignupNavigator } from 'src/app/navigation/SignupNavigator';
 
 export default function App() {
   useFonts({
@@ -12,19 +14,12 @@ export default function App() {
 
   return (
     <IntlProvider>
-      <View style={styles.container}>
-        <Text>Open up App.tsx to start working on your app!</Text>
-        <StatusBar style="auto" />
-      </View>
+      <NavigationContainer>
+        <SafeAreaProvider>
+          <StatusBar style="auto" />
+          <SignupNavigator />
+        </SafeAreaProvider>
+      </NavigationContainer>
     </IntlProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
