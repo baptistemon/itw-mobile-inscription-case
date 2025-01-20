@@ -2,6 +2,7 @@
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import { IntlProvider } from 'src/app/i18n/IntlProvider';
 
 export default function App() {
   useFonts({
@@ -10,10 +11,12 @@ export default function App() {
   });
 
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <IntlProvider>
+      <View style={styles.container}>
+        <Text>Open up App.tsx to start working on your app!</Text>
+        <StatusBar style="auto" />
+      </View>
+    </IntlProvider>
   );
 }
 
