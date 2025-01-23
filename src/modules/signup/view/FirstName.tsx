@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Header } from '#shared/Header/Header';
 import { PageBackground } from '#shared/PageBackground/PageBackground';
+import { TextInput } from '#shared/TextInput/TextInput';
 import { Typography } from '#shared/Typography/Typography';
 
 export const FirstName = () => {
@@ -18,6 +19,9 @@ export const FirstName = () => {
           </Typography.H3>
           {intl.formatMessage({ id: 'what_firstName_3' })}
         </Typography.H3>
+        <TextInput
+          placeholder={intl.formatMessage({ id: 'firstName_placeholder' })}
+        />
       </View>
     </PageBackground>
   );

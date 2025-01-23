@@ -1,5 +1,6 @@
 {
   "what_firstName_1": "Pour commencer, quel est votre ",
   "what_firstName_2": "prénom ",
-  "what_firstName_3": "?"
+  "what_firstName_3": "?",
+  "firstName_placeholder": "Prénom"
 }
