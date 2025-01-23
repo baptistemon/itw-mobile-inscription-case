@@ -4966,6 +4966,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-linear-gradient@npm:~14.0.2":
+  version: 14.0.2
+  resolution: "expo-linear-gradient@npm:14.0.2"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/0c8c6af9d2f686315b67217bab3f601b260e470097399b5e86f10266e1a7ba26445993a45554da3440ed952b4efc53a4fd1a2e0d70d7f02053f81942c2a2c7f1
+  languageName: node
+  linkType: hard
+
 "expo-modules-autolinking@npm:2.0.5":
   version: 2.0.5
   resolution: "expo-modules-autolinking@npm:2.0.5"
@@ -5923,6 +5934,7 @@ __metadata:
     eslint-plugin-unused-imports: "npm:^3.2.0"
     expo: "npm:~52.0.25"
     expo-font: "npm:~13.0.3"
+    expo-linear-gradient: "npm:~14.0.2"
     expo-status-bar: "npm:~2.0.1"
     prettier: "npm:^3.4.2"
     react: "npm:18.3.1"
