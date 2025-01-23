@@ -2,12 +2,13 @@ import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 
 import { Header } from '#shared/Header/Header';
+import { PageBackground } from '#shared/PageBackground/PageBackground';
 import { Typography } from '#shared/Typography/Typography';
 
 export const FirstName = () => {
   const intl = useIntl();
   return (
-    <View style={styles.page}>
+    <PageBackground>
       <Header step={1} />
       <View style={styles.container}>
         <Typography.H3 style={styles.text}>
@@ -18,14 +19,11 @@ export const FirstName = () => {
           {intl.formatMessage({ id: 'what_firstName_3' })}
         </Typography.H3>
       </View>
-    </View>
+    </PageBackground>
   );
 };
 
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-  },
   container: { paddingHorizontal: 24 },
   text: {
     color: '#212836',

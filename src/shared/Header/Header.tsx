@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
 import type { Step } from '#shared/ProgressBar/ProgressBar';
 import { ProgressBar } from '#shared/ProgressBar/ProgressBar';
@@ -10,9 +9,9 @@ type HeaderProps = {
 
 export const Header = ({ step }: HeaderProps) => {
   return (
-    <SafeAreaView edges={['top']} style={styles.container}>
+    <View style={styles.container}>
       <ProgressBar step={step} />
-    </SafeAreaView>
+    </View>
   );
 };
 
