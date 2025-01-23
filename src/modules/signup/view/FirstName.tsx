@@ -1,9 +1,11 @@
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
 import { Button } from '#shared/Button/Button';
 import { Header } from '#shared/Header/Header';
 import { PageBackground } from '#shared/PageBackground/PageBackground';
+import { Spacer } from '#shared/Spacer/Spacer';
 import { TextInput } from '#shared/TextInput/TextInput';
 import { Typography } from '#shared/Typography/Typography';
 
@@ -12,7 +14,7 @@ export const FirstName = () => {
   return (
     <PageBackground>
       <Header step={1} />
-      <View style={styles.container}>
+      <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Typography.H3 style={styles.text}>
           {intl.formatMessage({ id: 'what_firstName_1' })}
           <Typography.H3 style={styles.specialText}>
@@ -20,22 +22,30 @@ export const FirstName = () => {
           </Typography.H3>
           {intl.formatMessage({ id: 'what_firstName_3' })}
         </Typography.H3>
-        <TextInput
-          placeholder={intl.formatMessage({ id: 'firstName_placeholder' })}
-        />
-        <View style={styles.buttonContainer}>
-          <Button
-            label={intl.formatMessage({ id: 'continue' })}
-            onPress={() => null}
+        <Spacer vertical={173} />
+        <View>
+          <TextInput
+            placeholder={intl.formatMessage({ id: 'firstName_placeholder' })}
           />
+          <Spacer vertical={16} />
+          <View style={styles.buttonContainer}>
+            <Button
+              label={intl.formatMessage({ id: 'continue' })}
+              onPress={() => null}
+            />
+          </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </PageBackground>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 24 },
+  container: {
+    flex: 1,
+    paddingHorizontal: 24,
+    justifyContent: 'center',
+  },
   text: {
     color: '#212836',
   },
