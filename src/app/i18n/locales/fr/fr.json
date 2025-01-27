@@ -11,5 +11,9 @@
   "what_email_2": "adresse email ",
   "what_email_3": "?",
   "email_placeholder": "Email",
+  "what_phoneNumber_1": "Quel est votre ",
+  "what_phoneNumber_2": "numéro de téléphone ",
+  "what_phoneNumber_3": "?",
+  "phoneNumber_placeholder": "Numéro de téléphone",
   "continue": "Continuer"
 }

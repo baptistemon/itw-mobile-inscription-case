@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
@@ -14,9 +15,11 @@ import { Typography } from '#shared/Typography/Typography';
 export const Email = () => {
   const intl = useIntl();
   const { setUser } = useSignupContext();
+  const { navigate } = useNavigation();
 
   const onSubmit = (data: { email: string }) => {
     setUser((user) => ({ ...user, email: data.email }));
+    navigate('PhoneNumber');
   };
   const { control, handleSubmit, formState } = useForm({
     defaultValues: { email: '' },
@@ -47,7 +50,7 @@ export const Email = () => {
                 onChangeText={onChange}
                 value={value}
                 keyboardType="email-address"
-                submitBehavior="blurAndSubmit"
+                submitBehavior="submit"
               />
             )}
           />
