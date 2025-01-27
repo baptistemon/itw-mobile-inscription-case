@@ -4,6 +4,7 @@ import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
+import type { Address as AddressType } from '#modules/signup/domain/Address';
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
 import { AddressSuggestions } from '#modules/signup/view/AddressSuggestions';
 import { Button } from '#shared/Button/Button';
@@ -18,12 +19,14 @@ export const Address = () => {
   const { setUser } = useSignupContext();
   const { navigate } = useNavigation();
 
-  const onSubmit = (data: { address: string }) => {
+  const onSubmit = (data: { address: AddressType }) => {
     setUser((user) => ({ ...user, address: data.address }));
     navigate('Summary');
   };
-  const { control, handleSubmit, formState, watch, setValue } = useForm({
-    defaultValues: { address: '' },
+  const { control, handleSubmit, formState, watch, setValue } = useForm<{
+    address: AddressType;
+  }>({
+    defaultValues: { address: { label: '' } },
   });
 
   return (
@@ -39,8 +42,8 @@ export const Address = () => {
         </Typography.H3>
         <View style={styles.spacer}>
           <AddressSuggestions
-            searchText={watch('address')}
-            setSearchText={(text) => setValue('address', text)}
+            searchAddress={watch('address')}
+            setSearchAddress={(address) => setValue('address', address)}
           />
         </View>
         <View>
@@ -54,8 +57,8 @@ export const Address = () => {
                   id: 'address_placeholder',
                 })}
                 onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
+                onChangeText={(text) => onChange({ label: text })}
+                value={value.label}
                 submitBehavior="submit"
               />
             )}

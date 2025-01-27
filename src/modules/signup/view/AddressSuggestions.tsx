@@ -2,21 +2,22 @@ import debounce from 'lodash.debounce';
 import React, { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import type { Address } from '#modules/signup/domain/Address';
 import { useSearchAddress } from '#modules/signup/view/useSearchAddress';
 import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
 import { Spacer } from '#shared/Spacer/Spacer';
 import { Typography } from '#shared/Typography/Typography';
 
 type AddressSuggestionsProps = {
-  searchText: string;
-  setSearchText: (text: string) => void;
+  searchAddress: Address;
+  setSearchAddress: (adress: Address) => void;
 };
 
 export const AddressSuggestions = ({
-  searchText,
-  setSearchText,
+  searchAddress,
+  setSearchAddress,
 }: AddressSuggestionsProps) => {
-  const { refetch, data: addresses } = useSearchAddress(searchText);
+  const { refetch, data: addresses } = useSearchAddress(searchAddress.label);
   const debouncedSearch = useMemo(
     () =>
       debounce(async () => {
@@ -26,7 +27,7 @@ export const AddressSuggestions = ({
   );
 
   useEffect(() => {
-    if (searchText.length >= 2) {
+    if (searchAddress.label.length >= 2) {
       void debouncedSearch();
     }
   });
@@ -42,7 +43,7 @@ export const AddressSuggestions = ({
           <PressableWithFeedback
             style={styles.address}
             pressedBackgroundColor={'#EDEEFE'}
-            onPress={() => setSearchText(address.label)}
+            onPress={() => setSearchAddress(address)}
           >
             <Typography.BodyMRegular numberOfLines={1}>
               {address.label}

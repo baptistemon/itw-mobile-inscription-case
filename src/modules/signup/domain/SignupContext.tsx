@@ -1,9 +1,13 @@
 import { createContext, useContext, useMemo, useState } from 'react';
 
+import type { Address } from '#modules/signup/domain/Address';
+
 type User = {
   firstName: string;
   lastName: string;
   email: string;
+  address: Address;
+  phoneNumber: string;
 };
 
 type SignupContextType = {
@@ -11,7 +15,18 @@ type SignupContextType = {
   setUser: React.Dispatch<React.SetStateAction<User>>;
 };
 
-const defaultUser: User = { firstName: '', lastName: '', email: '' };
+const defaultUser: User = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phoneNumber: '',
+  address: {
+    label: '',
+    streetAndNumber: '',
+    postCode: '',
+    city: '',
+  },
+};
 
 const SignupContext = createContext<SignupContextType | undefined>(undefined);
 
