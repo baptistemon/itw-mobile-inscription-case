@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 
-import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
-import { Typography } from '#shared/Typography/Typography';
+import { colors } from '#shared/theme/colors';
+import { PressableWithFeedback } from '#shared/view/PressableWithFeedback/PressableWithFeedback';
+import { Typography } from '#shared/view/Typography/Typography';
 
 type ButtonProps = { label: string; onPress: () => void; disabled?: boolean };
 
@@ -27,19 +28,19 @@ const styles = StyleSheet.create({
   button: {
     paddingHorizontal: 32,
     paddingVertical: 16,
-    backgroundColor: '#4D50F4',
+    backgroundColor: colors.primary,
     borderRadius: 10,
   },
   activeButton: {
-    backgroundColor: '#4D50F4',
+    backgroundColor: colors.primary,
   },
   disabledButton: {
-    backgroundColor: '#EDEEFE',
+    backgroundColor: colors.tertiary,
   },
   activeText: {
-    color: '#FFFFFF',
+    color: colors.white,
   },
   disabledText: {
-    color: '#CACBFC',
+    color: colors.secondary,
   },
 });

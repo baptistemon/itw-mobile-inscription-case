@@ -7,12 +7,13 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import * as z from 'zod';
 
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
-import { Button } from '#shared/Button/Button';
-import { Header } from '#shared/Header/Header';
-import { PageBackground } from '#shared/PageBackground/PageBackground';
-import { Spacer } from '#shared/Spacer/Spacer';
-import { TextInput } from '#shared/TextInput/TextInput';
-import { Typography } from '#shared/Typography/Typography';
+import { colors } from '#shared/theme/colors';
+import { Button } from '#shared/view/Button/Button';
+import { Header } from '#shared/view/Header/Header';
+import { PageBackground } from '#shared/view/PageBackground/PageBackground';
+import { Spacer } from '#shared/view/Spacer/Spacer';
+import { TextInput } from '#shared/view/TextInput/TextInput';
+import { Typography } from '#shared/view/Typography/Typography';
 
 const formSchema = z.object({
   email: z.string().email(),
@@ -86,10 +87,10 @@ const styles = StyleSheet.create({
     marginTop: -32,
   },
   text: {
-    color: '#212836',
+    color: colors.darkGray,
   },
   specialText: {
-    color: '#4D50F4',
+    color: colors.primary,
   },
   buttonContainer: {
     flexDirection: 'row',

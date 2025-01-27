@@ -9,6 +9,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { colors } from '#shared/theme/colors';
+
 type PressableWithFeedbackProps = Omit<PressableProps, 'style' | 'children'> &
   Pick<ViewProps, 'style' | 'children'> & {
     pressedBackgroundColor?: string;
@@ -29,7 +31,7 @@ export const PressableWithFeedback = ({
         backgroundColor: interpolateColor(
           isPressedSharedValue.value,
           [0, 1],
-          ['#FFFFFF', pressedBackgroundColor],
+          [colors.white, pressedBackgroundColor],
         ),
       };
     }

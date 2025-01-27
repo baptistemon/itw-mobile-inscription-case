@@ -4,9 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Address } from '#modules/signup/domain/Address';
 import { useSearchAddress } from '#modules/signup/view/useSearchAddress';
-import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
-import { Spacer } from '#shared/Spacer/Spacer';
-import { Typography } from '#shared/Typography/Typography';
+import { colors } from '#shared/theme/colors';
+import { PressableWithFeedback } from '#shared/view/PressableWithFeedback/PressableWithFeedback';
+import { Spacer } from '#shared/view/Spacer/Spacer';
+import { Typography } from '#shared/view/Typography/Typography';
 
 type AddressSuggestionsProps = {
   searchAddress: Address;
@@ -42,7 +43,7 @@ export const AddressSuggestions = ({
         <React.Fragment key={address.label}>
           <PressableWithFeedback
             style={styles.address}
-            pressedBackgroundColor={'#EDEEFE'}
+            pressedBackgroundColor={colors.tertiary}
             onPress={() => setSearchAddress(address)}
           >
             <Typography.BodyMRegular numberOfLines={1}>
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
     bottom: -10,
     borderTopEndRadius: 10,
     borderTopStartRadius: 10,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.white,
     padding: 8,
     paddingBottom: 18,
   },

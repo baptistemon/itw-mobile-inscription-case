@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { colors } from '#shared/theme/colors';
+
 type PageBackgroundProps = {
   children: ReactNode;
 };
@@ -11,7 +13,7 @@ export const PageBackground = ({ children }: PageBackgroundProps) => {
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
       <LinearGradient
-        colors={['#F4EADF', '#FFFFFF']}
+        colors={[colors.lightOrange, colors.white]}
         style={styles.background}
       />
       {children}

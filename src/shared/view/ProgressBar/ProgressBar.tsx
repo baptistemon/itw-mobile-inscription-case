@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
+import { colors } from '#shared/theme/colors';
+
 export type Step = 1 | 2 | 3 | 4 | 5 | 6;
 
 type ProgressBarProps = {
@@ -23,13 +25,13 @@ export const ProgressBar = ({ step }: ProgressBarProps) => {
 
 const styles = StyleSheet.create({
   background: {
-    backgroundColor: '#CACBFC',
+    backgroundColor: colors.secondary,
     width: PROGRESS_BAR_WIDTH,
     height: 4,
     borderRadius: 3,
   },
   progressingBar: {
-    backgroundColor: '#4D50F4',
+    backgroundColor: colors.primary,
     height: '100%',
     borderRadius: 3,
   },

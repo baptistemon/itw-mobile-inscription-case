@@ -1,11 +1,11 @@
 import { useNavigation } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
 
-import { ArrowLeftIcon } from '#shared/Icons/ArrowLeftIcon';
-import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
-import type { Step } from '#shared/ProgressBar/ProgressBar';
-import { ProgressBar } from '#shared/ProgressBar/ProgressBar';
-import { Spacer } from '#shared/Spacer/Spacer';
+import { ArrowLeftIcon } from '#shared/view/Icons/ArrowLeftIcon';
+import { PressableWithFeedback } from '#shared/view/PressableWithFeedback/PressableWithFeedback';
+import type { Step } from '#shared/view/ProgressBar/ProgressBar';
+import { ProgressBar } from '#shared/view/ProgressBar/ProgressBar';
+import { Spacer } from '#shared/view/Spacer/Spacer';
 
 type HeaderProps = {
   step: Step;

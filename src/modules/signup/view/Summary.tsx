@@ -2,10 +2,11 @@ import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
-import { Header } from '#shared/Header/Header';
-import { PageBackground } from '#shared/PageBackground/PageBackground';
-import { Spacer } from '#shared/Spacer/Spacer';
-import { Typography } from '#shared/Typography/Typography';
+import { colors } from '#shared/theme/colors';
+import { Header } from '#shared/view/Header/Header';
+import { PageBackground } from '#shared/view/PageBackground/PageBackground';
+import { Spacer } from '#shared/view/Spacer/Spacer';
+import { Typography } from '#shared/view/Typography/Typography';
 
 export const Summary = () => {
   const intl = useIntl();
@@ -83,13 +84,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   text: {
-    color: '#212836',
+    color: colors.darkGray,
   },
   specialText: {
-    color: '#4D50F4',
+    color: colors.primary,
   },
   infoUser: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.white,
     borderRadius: 10,
     width: '100%',
     paddingHorizontal: 16,
@@ -98,9 +99,9 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   infoUserTitle: {
-    color: '#7F8590',
+    color: colors.gray,
   },
   infoUserValue: {
-    color: '#212836',
+    color: colors.darkGray,
   },
 });
