@@ -1,12 +1,13 @@
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
 import { Typography } from '#shared/Typography/Typography';
 
 type ButtonProps = { label: string; onPress: () => void; disabled?: boolean };
 
 export const Button = ({ label, onPress, disabled }: ButtonProps) => {
   return (
-    <TouchableOpacity
+    <PressableWithFeedback
       onPress={onPress}
       style={[
         styles.button,
@@ -18,7 +19,7 @@ export const Button = ({ label, onPress, disabled }: ButtonProps) => {
       >
         {label}
       </Typography.BodyMBold>
-    </TouchableOpacity>
+    </PressableWithFeedback>
   );
 };
 

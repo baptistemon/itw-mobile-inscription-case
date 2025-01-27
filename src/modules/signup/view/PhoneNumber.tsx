@@ -43,6 +43,7 @@ export const PhoneNumber = () => {
             control={control}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
+                autoFocus
                 maxLength={14}
                 placeholder={intl.formatMessage({
                   id: 'phoneNumber_placeholder',

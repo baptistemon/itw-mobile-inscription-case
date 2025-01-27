@@ -43,6 +43,7 @@ export const Email = () => {
             control={control}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
+                autoFocus
                 placeholder={intl.formatMessage({
                   id: 'email_placeholder',
                 })}

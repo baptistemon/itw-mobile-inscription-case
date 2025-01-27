@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
-import { AddressTooltip } from '#modules/signup/view/AddressTooltip';
+import { AddressSuggestions } from '#modules/signup/view/AddressSuggestions';
 import { Button } from '#shared/Button/Button';
 import { Header } from '#shared/Header/Header';
 import { PageBackground } from '#shared/PageBackground/PageBackground';
@@ -22,7 +22,7 @@ export const Address = () => {
     setUser((user) => ({ ...user, address: data.address }));
     navigate('Summary');
   };
-  const { control, handleSubmit, formState, watch } = useForm({
+  const { control, handleSubmit, formState, watch, setValue } = useForm({
     defaultValues: { address: '' },
   });
 
@@ -38,7 +38,10 @@ export const Address = () => {
           {intl.formatMessage({ id: 'what_address_3' })}
         </Typography.H3>
         <View style={styles.spacer}>
-          <AddressTooltip searchText={watch('address')} />
+          <AddressSuggestions
+            searchText={watch('address')}
+            setSearchText={(text) => setValue('address', text)}
+          />
         </View>
         <View>
           <Controller
@@ -46,6 +49,7 @@ export const Address = () => {
             control={control}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
+                autoFocus
                 placeholder={intl.formatMessage({
                   id: 'address_placeholder',
                 })}

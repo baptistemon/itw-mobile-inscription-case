@@ -1,14 +1,21 @@
 import debounce from 'lodash.debounce';
-import { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useSearchAddress } from '#modules/signup/view/useSearchAddress';
+import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
 import { Spacer } from '#shared/Spacer/Spacer';
 import { Typography } from '#shared/Typography/Typography';
 
-type AddressTooltipProps = { searchText: string };
+type AddressSuggestionsProps = {
+  searchText: string;
+  setSearchText: (text: string) => void;
+};
 
-export const AddressTooltip = ({ searchText }: AddressTooltipProps) => {
+export const AddressSuggestions = ({
+  searchText,
+  setSearchText,
+}: AddressSuggestionsProps) => {
   const { refetch, data: addresses } = useSearchAddress(searchText);
   const debouncedSearch = useMemo(
     () =>
@@ -31,14 +38,18 @@ export const AddressTooltip = ({ searchText }: AddressTooltipProps) => {
   return (
     <View style={styles.tooltip}>
       {addresses.map((address, index) => (
-        <>
-          <View style={styles.address} key={address.label}>
+        <React.Fragment key={address.label}>
+          <PressableWithFeedback
+            style={styles.address}
+            pressedBackgroundColor={'#EDEEFE'}
+            onPress={() => setSearchText(address.label)}
+          >
             <Typography.BodyMRegular numberOfLines={1}>
               {address.label}
             </Typography.BodyMRegular>
-          </View>
+          </PressableWithFeedback>
           {index < addresses?.length ? <Spacer vertical={4} /> : null}
-        </>
+        </React.Fragment>
       ))}
     </View>
   );
@@ -58,5 +69,7 @@ const styles = StyleSheet.create({
   },
   address: {
     padding: 8,
+    borderRadius: 10,
+    width: '100%',
   },
 });
