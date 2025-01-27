@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 import { NavigationContainer } from '@react-navigation/native';
+import type { DefaultOptions } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -8,6 +10,18 @@ import { IntlProvider } from 'src/app/i18n/IntlProvider';
 import { SignupNavigator } from 'src/app/navigation/SignupNavigator';
 
 import { SignupContextProvider } from '#modules/signup/domain/SignupContext';
+
+const defaultOptions: DefaultOptions = {
+  queries: {
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: false,
+    refetchOnMount: true,
+    retryOnMount: true,
+    retry: false,
+  },
+};
+
+const queryClient = new QueryClient({ defaultOptions });
 
 export default function App() {
   useFonts({
@@ -18,14 +32,16 @@ export default function App() {
   return (
     <IntlProvider>
       <NavigationContainer>
-        <SafeAreaProvider>
-          <KeyboardProvider>
-            <StatusBar style="auto" />
-            <SignupContextProvider>
-              <SignupNavigator />
-            </SignupContextProvider>
-          </KeyboardProvider>
-        </SafeAreaProvider>
+        <QueryClientProvider client={queryClient}>
+          <SafeAreaProvider>
+            <KeyboardProvider>
+              <StatusBar style="auto" />
+              <SignupContextProvider>
+                <SignupNavigator />
+              </SignupContextProvider>
+            </KeyboardProvider>
+          </SafeAreaProvider>
+        </QueryClientProvider>
       </NavigationContainer>
     </IntlProvider>
   );

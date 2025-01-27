@@ -2,54 +2,44 @@ import debounce from 'lodash.debounce';
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useSearchAddress } from '#modules/signup/view/useSearchAddress';
 import { Spacer } from '#shared/Spacer/Spacer';
 import { Typography } from '#shared/Typography/Typography';
 
 type AddressTooltipProps = { searchText: string };
 
 export const AddressTooltip = ({ searchText }: AddressTooltipProps) => {
+  const { refetch, data: addresses } = useSearchAddress(searchText);
   const debouncedSearch = useMemo(
     () =>
-      debounce((text: string) => {
-        console.log('debounce ', text);
+      debounce(async () => {
+        await refetch();
       }, 500),
-    [],
+    [refetch],
   );
 
   useEffect(() => {
-    if (searchText.length < 2) {
-      debouncedSearch('');
-    }
     if (searchText.length >= 2) {
-      debouncedSearch(searchText);
+      void debouncedSearch();
     }
   });
 
+  if (!addresses || addresses?.length === 0) {
+    return null;
+  }
+
   return (
     <View style={styles.tooltip}>
-      <View style={styles.address}>
-        <Typography.BodyMRegular>
-          106 Boulevard Ney 75018 Paris
-        </Typography.BodyMRegular>
-      </View>
-      <Spacer vertical={4} />
-      <View style={styles.address}>
-        <Typography.BodyMRegular>
-          106 Boulevard Ney 75018 Paris
-        </Typography.BodyMRegular>
-      </View>
-      <Spacer vertical={4} />
-      <View style={styles.address}>
-        <Typography.BodyMRegular>
-          106 Boulevard Ney 75018 Paris
-        </Typography.BodyMRegular>
-      </View>
-      <Spacer vertical={4} />
-      <View style={styles.address}>
-        <Typography.BodyMRegular>
-          106 Boulevard Ney 75018 Paris
-        </Typography.BodyMRegular>
-      </View>
+      {addresses.map((address, index) => (
+        <>
+          <View style={styles.address} key={address.label}>
+            <Typography.BodyMRegular numberOfLines={1}>
+              {address.label}
+            </Typography.BodyMRegular>
+          </View>
+          {index < addresses?.length ? <Spacer vertical={4} /> : null}
+        </>
+      ))}
     </View>
   );
 };
