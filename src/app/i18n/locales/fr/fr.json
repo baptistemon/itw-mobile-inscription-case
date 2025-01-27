@@ -19,5 +19,12 @@
   "what_address_2": "adresse de résidence ",
   "what_address_3": "?",
   "address_placeholder": "Adresse",
+  "what_summary_1": "Informations ",
+  "what_summary_2": "personnelles",
+  "summary_firstName": "Prénom",
+  "summary_lastName": "Nom",
+  "summary_email": "Adresse email",
+  "summary_phone": "Numéro de téléphone",
+  "summary_address": "Adress domicile",
   "continue": "Continuer"
 }
