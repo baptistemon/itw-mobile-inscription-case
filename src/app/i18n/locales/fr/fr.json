@@ -15,5 +15,9 @@
   "what_phoneNumber_2": "numéro de téléphone ",
   "what_phoneNumber_3": "?",
   "phoneNumber_placeholder": "Numéro de téléphone",
+  "what_address_1": "Super, quelle est votre ",
+  "what_address_2": "adresse de résidence ",
+  "what_address_3": "?",
+  "address_placeholder": "Adresse",
   "continue": "Continuer"
 }

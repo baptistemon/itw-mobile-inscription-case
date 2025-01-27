@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
@@ -14,9 +15,11 @@ import { Typography } from '#shared/Typography/Typography';
 export const PhoneNumber = () => {
   const intl = useIntl();
   const { setUser } = useSignupContext();
+  const { navigate } = useNavigation();
 
   const onSubmit = (data: { phoneNumber: string }) => {
     setUser((user) => ({ ...user, phoneNumber: data.phoneNumber }));
+    navigate('Address');
   };
   const { control, handleSubmit, formState } = useForm({
     defaultValues: { phoneNumber: '' },
