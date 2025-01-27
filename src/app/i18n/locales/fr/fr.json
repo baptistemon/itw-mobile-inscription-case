@@ -3,5 +3,9 @@
   "what_firstName_2": "prénom ",
   "what_firstName_3": "?",
   "firstName_placeholder": "Prénom",
+  "what_lastName_1": "Merci {firstName}, quel est votre ",
+  "what_lastName_2": "nom de famille ",
+  "what_lastName_3": "?",
+  "lastName_placeholder": "Nom",
   "continue": "Continuer"
 }
