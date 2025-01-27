@@ -30,9 +30,13 @@
       [
         "expo-font",
         {
-          "fonts": ["./assets/fonts/Inter.ttf", "./assets/fonts/Raleway.ttf"]
+          "fonts": [
+            "./assets/fonts/Inter.ttf",
+            "./assets/fonts/Raleway.ttf"
+          ]
         }
-      ]
+      ],
+      "react-native-edge-to-edge"
     ]
   }
 }

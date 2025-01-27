@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import type { DefaultOptions } from '@tanstack/react-query';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { StatusBar } from 'expo-status-bar';
+import { SystemBars } from 'react-native-edge-to-edge';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { IntlProvider } from 'src/app/i18n/IntlProvider';
@@ -35,7 +35,7 @@ export default function App() {
         <QueryClientProvider client={queryClient}>
           <SafeAreaProvider>
             <KeyboardProvider>
-              <StatusBar style="auto" />
+              <SystemBars style="dark" />
               <SignupContextProvider>
                 <SignupNavigator />
               </SignupContextProvider>
