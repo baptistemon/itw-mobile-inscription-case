@@ -1,3 +1,4 @@
+import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -11,6 +12,13 @@ import { Typography } from '#shared/Typography/Typography';
 
 export const FirstName = () => {
   const intl = useIntl();
+  const onSubmit = (data: { firstName: string }) => {
+    console.log(data);
+  };
+  const { control, handleSubmit, formState } = useForm({
+    defaultValues: { firstName: '' },
+  });
+
   return (
     <PageBackground>
       <Header step={1} />
@@ -24,14 +32,27 @@ export const FirstName = () => {
         </Typography.H3>
         <Spacer vertical={173} />
         <View>
-          <TextInput
-            placeholder={intl.formatMessage({ id: 'firstName_placeholder' })}
+          <Controller
+            name="firstName"
+            control={control}
+            render={({ field: { onChange, onBlur, value } }) => (
+              <TextInput
+                placeholder={intl.formatMessage({
+                  id: 'firstName_placeholder',
+                })}
+                onBlur={onBlur}
+                onChangeText={onChange}
+                value={value}
+              />
+            )}
           />
+
           <Spacer vertical={16} />
           <View style={styles.buttonContainer}>
             <Button
               label={intl.formatMessage({ id: 'continue' })}
-              onPress={() => null}
+              onPress={handleSubmit(onSubmit)}
+              disabled={!formState.isDirty || !formState.isValid}
             />
           </View>
         </View>
