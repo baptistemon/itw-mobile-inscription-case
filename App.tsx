@@ -7,6 +7,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { IntlProvider } from 'src/app/i18n/IntlProvider';
 import { SignupNavigator } from 'src/app/navigation/SignupNavigator';
 
+import { SignupContextProvider } from '#modules/signup/domain/SignupContext';
+
 export default function App() {
   useFonts({
     Inter: require('./assets/fonts/Inter.ttf'),
@@ -19,7 +21,9 @@ export default function App() {
         <SafeAreaProvider>
           <KeyboardProvider>
             <StatusBar style="auto" />
-            <SignupNavigator />
+            <SignupContextProvider>
+              <SignupNavigator />
+            </SignupContextProvider>
           </KeyboardProvider>
         </SafeAreaProvider>
       </NavigationContainer>

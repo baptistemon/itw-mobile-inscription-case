@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 
+import { useSignupContext } from '#modules/signup/domain/SignupContext';
 import { Button } from '#shared/Button/Button';
 import { Header } from '#shared/Header/Header';
 import { PageBackground } from '#shared/PageBackground/PageBackground';
@@ -12,8 +13,10 @@ import { Typography } from '#shared/Typography/Typography';
 
 export const FirstName = () => {
   const intl = useIntl();
+  const { setUser } = useSignupContext();
+
   const onSubmit = (data: { firstName: string }) => {
-    console.log(data);
+    setUser((user) => ({ ...user, firstName: data.firstName }));
   };
   const { control, handleSubmit, formState } = useForm({
     defaultValues: { firstName: '' },
