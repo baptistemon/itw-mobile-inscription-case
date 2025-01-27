@@ -7,5 +7,9 @@
   "what_lastName_2": "nom de famille ",
   "what_lastName_3": "?",
   "lastName_placeholder": "Nom",
+  "what_email_1": "Quelle est votre ",
+  "what_email_2": "adresse email ",
+  "what_email_3": "?",
+  "email_placeholder": "Email",
   "continue": "Continuer"
 }

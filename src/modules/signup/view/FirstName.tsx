@@ -49,6 +49,7 @@ export const FirstName = () => {
                 onBlur={onBlur}
                 onChangeText={onChange}
                 value={value}
+                submitBehavior="submit"
               />
             )}
           />

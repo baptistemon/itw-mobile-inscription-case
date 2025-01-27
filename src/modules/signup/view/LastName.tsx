@@ -1,3 +1,4 @@
+import { useNavigation } from '@react-navigation/native';
 import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
@@ -14,9 +15,11 @@ import { Typography } from '#shared/Typography/Typography';
 export const LastName = () => {
   const intl = useIntl();
   const { setUser, user } = useSignupContext();
+  const { navigate } = useNavigation();
 
   const onSubmit = (data: { lastName: string }) => {
     setUser((currentUser) => ({ ...currentUser, lastName: data.lastName }));
+    navigate('Email');
   };
   const { control, handleSubmit, formState } = useForm({
     defaultValues: { lastName: '' },
@@ -24,7 +27,7 @@ export const LastName = () => {
 
   return (
     <PageBackground>
-      <Header step={1} />
+      <Header step={2} />
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <Typography.H3 style={styles.text}>
           {intl.formatMessage(
@@ -49,6 +52,7 @@ export const LastName = () => {
                 onBlur={onBlur}
                 onChangeText={onChange}
                 value={value}
+                submitBehavior="submit"
               />
             )}
           />

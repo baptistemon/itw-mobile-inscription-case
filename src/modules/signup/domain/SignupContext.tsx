@@ -3,6 +3,7 @@ import { createContext, useContext, useMemo, useState } from 'react';
 type User = {
   firstName: string;
   lastName: string;
+  email: string;
 };
 
 type SignupContextType = {
@@ -10,7 +11,7 @@ type SignupContextType = {
   setUser: React.Dispatch<React.SetStateAction<User>>;
 };
 
-const defaultUser: User = { firstName: '', lastName: '' };
+const defaultUser: User = { firstName: '', lastName: '', email: '' };
 
 const SignupContext = createContext<SignupContextType | undefined>(undefined);
 

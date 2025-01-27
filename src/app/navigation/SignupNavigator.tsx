@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { EmailScreen } from 'src/app/navigation/signup/EmailScreen';
 import { FirstNameScreen } from 'src/app/navigation/signup/FirstNameScreen';
 import { LastNameScreen } from 'src/app/navigation/signup/LastNameScreen';
 import type { SignupStackParamList } from 'src/app/navigation/SignupStackParamList';
@@ -13,6 +14,7 @@ export const SignupNavigator = () => {
     >
       <SignupStack.Screen name="FirstName" component={FirstNameScreen} />
       <SignupStack.Screen name="LastName" component={LastNameScreen} />
+      <SignupStack.Screen name="Email" component={EmailScreen} />
     </SignupStack.Navigator>
   );
 };
