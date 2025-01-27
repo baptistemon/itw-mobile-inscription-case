@@ -3,6 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import * as z from 'zod';
 
 import type { Address as AddressType } from '#modules/signup/domain/Address';
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
@@ -14,6 +15,17 @@ import { Spacer } from '#shared/Spacer/Spacer';
 import { TextInput } from '#shared/TextInput/TextInput';
 import { Typography } from '#shared/Typography/Typography';
 
+const formSchema = z.object({
+  address: z.object({
+    city: z.string(),
+    label: z.string(),
+    postCode: z.string(),
+    streetAndNumber: z.string(),
+  }),
+});
+
+type FormInput = z.infer<typeof formSchema>;
+
 export const Address = () => {
   const intl = useIntl();
   const { setUser } = useSignupContext();
@@ -23,11 +35,12 @@ export const Address = () => {
     setUser((user) => ({ ...user, address: data.address }));
     navigate('Summary');
   };
-  const { control, handleSubmit, formState, watch, setValue } = useForm<{
-    address: AddressType;
-  }>({
-    defaultValues: { address: { label: '' } },
-  });
+  const { control, handleSubmit, formState, watch, setValue } =
+    useForm<FormInput>({
+      defaultValues: {
+        address: { city: '', label: '', postCode: '', streetAndNumber: '' },
+      },
+    });
 
   return (
     <PageBackground>
@@ -69,7 +82,7 @@ export const Address = () => {
             <Button
               label={intl.formatMessage({ id: 'continue' })}
               onPress={handleSubmit(onSubmit)}
-              disabled={!formState.isDirty || !formState.isValid}
+              disabled={!formState.isDirty || watch('address.city') === ''}
             />
           </View>
         </View>

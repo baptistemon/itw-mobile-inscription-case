@@ -1,8 +1,10 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigation } from '@react-navigation/native';
 import { Controller, useForm } from 'react-hook-form';
 import { useIntl } from 'react-intl';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import * as z from 'zod';
 
 import { useSignupContext } from '#modules/signup/domain/SignupContext';
 import { Button } from '#shared/Button/Button';
@@ -11,6 +13,11 @@ import { PageBackground } from '#shared/PageBackground/PageBackground';
 import { Spacer } from '#shared/Spacer/Spacer';
 import { TextInput } from '#shared/TextInput/TextInput';
 import { Typography } from '#shared/Typography/Typography';
+
+const formSchema = z.object({
+  email: z.string().email(),
+});
+type FormInput = z.infer<typeof formSchema>;
 
 export const Email = () => {
   const intl = useIntl();
@@ -21,7 +28,8 @@ export const Email = () => {
     setUser((user) => ({ ...user, email: data.email }));
     navigate('PhoneNumber');
   };
-  const { control, handleSubmit, formState } = useForm({
+  const { control, handleSubmit, formState } = useForm<FormInput>({
+    resolver: zodResolver(formSchema),
     defaultValues: { email: '' },
   });
 
