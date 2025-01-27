@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 24,
     justifyContent: 'center',
+    marginTop: -32,
   },
   text: {
     color: '#212836',

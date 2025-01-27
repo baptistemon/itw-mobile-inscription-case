@@ -1,29 +1,47 @@
+import { useNavigation } from '@react-navigation/native';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ArrowLeftIcon } from '#shared/Icons/ArrowLeftIcon';
+import { PressableWithFeedback } from '#shared/PressableWithFeedback/PressableWithFeedback';
 import type { Step } from '#shared/ProgressBar/ProgressBar';
 import { ProgressBar } from '#shared/ProgressBar/ProgressBar';
+import { Spacer } from '#shared/Spacer/Spacer';
 
 type HeaderProps = {
   step: Step;
 };
 
 export const Header = ({ step }: HeaderProps) => {
-  const { top } = useSafeAreaInsets();
+  const { goBack } = useNavigation();
   return (
-    <View style={[styles.container, { top }]}>
+    <View style={styles.container}>
+      {step === 1 ? (
+        <Spacer horizontal={32} vertical={32} />
+      ) : (
+        <PressableWithFeedback
+          onPress={goBack}
+          hitSlop={{
+            top: 16,
+            right: 16,
+            bottom: 16,
+            left: 16,
+          }}
+        >
+          <ArrowLeftIcon />
+        </PressableWithFeedback>
+      )}
       <ProgressBar step={step} />
+      <Spacer horizontal={32} vertical={32} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
+    flexDirection: 'row',
     paddingHorizontal: 16,
     paddingVertical: 12,
+    justifyContent: 'space-between',
     alignItems: 'center',
   },
 });
